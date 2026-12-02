@@ -3,87 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📊 Resultado del Examen</title>
+    <title>📊 Resultado</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
         body {
-            background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             min-height: 100vh;
+            margin: 0;
+            padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
         }
         .contenedor {
             background: white;
-            border-radius: 24px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
-            padding: 50px 40px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
             text-align: center;
-            max-width: 480px;
+            max-width: 450px;
             width: 100%;
         }
-        h1 {
-            color: #2c3e50;
-            font-size: 26px;
-            margin-bottom: 30px;
-        }
-        .calificacion {
-            font-size: 80px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #4ca1af, #2c3e50);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1;
-            margin-bottom: 15px;
-        }
-        .detalle {
-            font-size: 18px;
-            color: #666;
-            margin-bottom: 30px;
-        }
-        .detalle strong {
-            color: #2c3e50;
-        }
+        h1 { color: #0c6b82; margin-bottom: 10px; }
+        .calificacion { font-size: 72px; font-weight: bold; color: #4facfe; margin: 15px 0; }
+        .detalle { font-size: 18px; color: #555; margin-bottom: 25px; }
         .mensaje {
-            font-size: 22px;
-            font-weight: 700;
-            padding: 18px;
-            border-radius: 14px;
+            font-size: 24px;
+            padding: 15px;
+            border-radius: 8px;
             margin-bottom: 25px;
+            font-weight: bold;
         }
-        .aprobado {
-            background: linear-gradient(135deg, #d4edda, #c3e6cb);
-            color: #155724;
-            border: 2px solid #28a745;
-        }
-        .reprobado {
-            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
-            color: #721c24;
-            border: 2px solid #dc3545;
-        }
+        .aprobado { background: #d4edda; color: #155724; }
+        .reprobado { background: #f8d7da; color: #721c24; }
         button {
-            background: linear-gradient(135deg, #3498db, #2980b9);
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             color: white;
             border: none;
-            padding: 15px 40px;
-            font-size: 17px;
-            font-weight: 600;
-            border-radius: 10px;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(52,152,219,0.3);
+            font-weight: bold;
         }
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(52,152,219,0.4);
-        }
+        button:hover { transform: scale(1.05); }
     </style>
 </head>
 <body>
@@ -91,18 +54,18 @@
         <h1>📊 Resultado del Examen</h1>
         <div class="calificacion">{{ calificacion }}</div>
         <div class="detalle">
-            Obtuviste <strong>{{ aciertos }}</strong> de <strong>{{ total }}</strong> respuestas correctas
+            Aciertos: <strong>{{ aciertos }}</strong> de <strong>{{ total }}</strong> preguntas
         </div>
         
         {% if aprobado %}
-        <div class="mensaje aprobado">🎉 ¡Felicidades, Aprobado!</div>
-        <p style="color: #555; margin-bottom: 30px; font-size: 15px;">¡Excelente desempeño, sigue así! ✨</p>
+        <div class="mensaje aprobado">🎉 ¡Aprobado!</div>
+        <p style="color: #555; margin-bottom: 25px;">¡Felicidades, excelente trabajo! ✨</p>
         {% else %}
-        <div class="mensaje reprobado">📝 No aprobaste</div>
-        <p style="color: #555; margin-bottom: 30px; font-size: 15px;">Revisa los temas y vuelve a intentarlo. ¡Tú puedes! 💪</p>
+        <div class="mensaje reprobado">📝 Reprobado</div>
+        <p style="color: #555; margin-bottom: 25px;">No te rindas, ¡puedes mejorar! 💪</p>
         {% endif %}
         
-        <button onclick="location.href='/'">🔄 Realizar otro examen</button>
+        <button onclick="location.href='/'">🔄 Volver a intentar</button>
     </div>
 </body>
 </html>
